@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102338">
+<title>筹备台 · 活动筹备</title>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="工作区导航">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fbbe75"/><path d="M10 12h16M10 18h11m-11 6h6m7-1 2 2 4-5" fill="none" stroke="#142a40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>筹备台</strong><small>活动项目工作区</small></div>
+    </div>
+    <nav>
+      <button type="button" class="nav-item active" id="overview" aria-current="page"><span data-icon="home"></span>筹备总览</button>
+      <button type="button" class="nav-item" id="backup"><span data-icon="archive"></span>备份与恢复</button>
+    </nav>
+    <div class="rail-footer"><i class="device-dot"></i><span id="device">本机工作区</span></div>
+  </aside>
+  <main>
+    <div class="topline"><span><span data-icon="layers"></span> 工作区 <span class="crumb">/</span> 筹备总览</span><span class="today" id="today"></span></div>
+    <div class="workspace">
+      <header class="page-head">
+        <div><div class="heading"><h1>活动筹备</h1><span class="demo-tag" id="demoTag" hidden>演示项目</span></div><p id="projectLine">查看进度、协调卡点和安排下一步。</p></div>
+      </header>
+      <section class="progress-panel" aria-labelledby="progressTitle">
+        <div class="progress-copy">
+          <h2 id="progressTitle"><span data-icon="activity"></span>整体进度</h2>
+          <div class="completion"><strong id="percent">0%</strong><span id="fraction"></span></div>
+          <div class="track" id="progressTrack" role="progressbar" aria-label="整体进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fillBar"></div></div>
+        </div>
+        <div class="progress-art" aria-hidden="true">
+          <svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" fill="none" stroke="#7295b5" stroke-opacity=".19"/></pattern></defs><path fill="url(#grid)" d="M32 0h408v220H32z"/><path d="M30 191h87l48-51h57l57-57h59l42-42h60" fill="none" stroke="#6085a6" stroke-width="2"/><path d="M117 191l48-51h57l57-57h59l42-42" fill="none" stroke="#fbbd75" stroke-width="2.5"/><g fill="#172f49" stroke="#fbbd75" stroke-width="2"><circle cx="165" cy="140" r="5"/><circle cx="279" cy="83" r="5"/><circle cx="380" cy="41" r="6"/></g><path d="M280 179h57l41-40h62" fill="none" stroke="#7295b5" stroke-opacity=".5" stroke-dasharray="5 5"/></svg>
+        </div>
+      </section>
+      <div class="metrics" aria-label="按任务状态筛选">
+        <button type="button" class="metric" data-filter="ready" aria-pressed="false"><span class="symbol ready" data-icon="play"></span><span><span class="metric-label">可开工</span><strong id="metricReady">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+        <button type="button" class="metric" data-filter="blocked" aria-pressed="false"><span class="symbol blocked" data-icon="lock"></span><span><span class="metric-label">受阻</span><strong id="metricBlocked">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+        <button type="button" class="metric" data-filter="late" aria-pressed="false"><span class="symbol late" data-icon="clock"></span><span><span class="metric-label">已逾期</span><strong id="metricLate">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+      </div>
+      <div class="content-grid">
+        <section class="task-panel" aria-labelledby="tasksTitle">
+          <header class="panel-head">
+            <div class="panel-title"><h2 id="tasksTitle">任务清单</h2><span id="taskCount" class="count" aria-live="polite"></span></div>
+            <div class="filters">
+              <label><span class="sr-only">负责人</span><select id="owner"></select></label>
+              <label><span class="sr-only">阶段</span><select id="stage"></select></label>
+              <label><span class="sr-only">任务状态</span><select id="state"><option value="">全部状态</option><option value="ready">可开工</option><option value="blocked">受阻</option><option value="done">已完成</option><option value="late">已逾期</option></select></label>
+            </div>
+          </header>
+          <div class="table-head" aria-hidden="true"><span>任务 / 阶段</span><span>负责人</span><span>到期日</span><span>状态</span><span></span></div>
+          <div id="taskList"></div>
+        </section>
+        <section class="attention" aria-labelledby="attentionTitle">
+          <header><span class="symbol blocked" data-icon="flag"></span><div><h2 id="attentionTitle">待协调</h2><p>优先处理逾期项和关键前置</p></div></header>
+          <div id="attentionList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+</body>
+</html>

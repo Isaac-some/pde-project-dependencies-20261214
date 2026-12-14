@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>筹备台 · 活动任务计划</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h5v5H5zM14 14h5v5h-5zM10 7.5h4a2.5 2.5 0 0 1 2.5 2.5v4M7.5 10v4a2.5 2.5 0 0 0 2.5 2.5h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>筹备台</div>
+    <button id="backup-open" class="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16l-2.5 7h-11L4 12Zm8-8v9m-3-6 3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>备份与恢复</button>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="project-heading">
+      <svg class="hero-art" viewBox="0 0 620 255" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#efa68d" opacity=".34"/></pattern>
+          <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".24"/></linearGradient>
+          <mask id="art-fade"><rect width="620" height="255" fill="url(#fade)"/></mask>
+        </defs>
+        <g mask="url(#art-fade)">
+          <rect width="620" height="255" fill="url(#grid)"/>
+          <g stroke="#e78668" stroke-opacity=".53">
+            <path d="M52 192h129a24 24 0 0 0 24-24v-63a24 24 0 0 1 24-24h83m0 0h85a25 25 0 0 1 25 25v82a25 25 0 0 0 25 25h163"/>
+            <path d="M312 81h44a22 22 0 0 0 22-22V39a22 22 0 0 1 22-22h185M52 192H18m187-24v45a23 23 0 0 0 23 23h85"/>
+          </g>
+          <g fill="#4a271f" stroke="#da866c">
+            <rect x="194" y="135" width="22" height="22" rx="5"/>
+            <rect x="300" y="68" width="25" height="25" rx="6"/>
+            <rect x="412" y="146" width="20" height="20" rx="5"/>
+          </g>
+          <path d="M307 80l4 4 7-8" stroke="#f4a78b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M201 146h8m-4-4v8" stroke="#f4a78b" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="313" cy="236" r="4" fill="#df866a"/>
+        </g>
+      </svg>
+      <div class="hero-copy"><p class="eyebrow" id="project-tag">项目总览</p><h1 id="project-heading">活动筹备计划</h1><p id="project-description">跟进每项交付和它牵动的后续安排。</p></div>
+      <div class="progress-card">
+        <div class="progress-top"><span>整体进度</span><strong id="progress-value">0%</strong></div>
+        <progress id="progress" max="100" value="0" aria-label="整体进度"></progress>
+        <p id="progress-caption" role="status">已完成 0 / 0 项</p>
+      </div>
+    </section>
+    <section class="metrics" aria-label="任务状态" id="metrics"></section>
+    <div id="demo-bar" class="demo-bar" hidden><span>当前清单含演示任务，可直接编辑或清除。</span><button id="clear-demo" class="link-button">清除演示</button></div>
+    <div class="workspace">
+      <section class="task-section" aria-labelledby="task-heading">
+        <div class="section-head"><div><h2 id="task-heading">任务清单</h2><p id="result-count" aria-live="polite"></p></div><button id="new-task" class="button primary"><span aria-hidden="true">＋</span> 新建任务</button></div>
+        <div class="filters">
+          <label class="filter">状态<select id="status-filter"><option value="">全部状态</option><option value="ready">可开工</option><option value="waiting">等待前置</option><option value="done">已完成</option><option value="late">已逾期</option></select></label>
+          <label class="filter">负责人<select id="owner-filter"></select></label>
+          <label class="filter">阶段<select id="stage-filter"></select></label>
+        </div>
+        <div class="column-head" aria-hidden="true"><span>任务</span><span>负责人</span><span>阶段</span><span>到期日</span><span>状态</span></div>
+        <div id="task-list"></div>
+      </section>
+      <aside class="attention" aria-labelledby="attention-title">
+        <div class="attention-head"><span class="attention-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 19V5m0 1c4-4 8 3 12-1v8c-4 4-8-3-12 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 id="attention-title">优先跟进</h2></div>
+        <p>按牵动的未完成任务数排列逾期事项。</p><div id="attention-list"></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>筹备台</span><span>计划保存在此浏览器</span></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <div class="dialog-head"><h2 id="editor-title">新建任务</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+      <div class="dialog-body">
+        <label>任务名称<input id="task-name" maxlength="80" required placeholder="例如：确认场地与开放时段"></label>
+        <div class="form-grid">
+          <label>负责人<input id="task-owner" maxlength="30" required placeholder="填写姓名"></label>
+          <label>阶段<input id="task-stage" maxlength="30" list="stages" required placeholder="选择或输入阶段"><datalist id="stages"></datalist></label>
+        </div>
+        <label>到期日<input id="task-due" type="date" min="1000-01-01" max="9999-12-31" required></label>
+        <fieldset><legend>前置任务</legend><p class="hint">可多选。所选任务全部完成后，这项任务才可开工。</p><div id="candidates"></div></fieldset>
+        <p class="error" id="editor-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions"><button type="button" id="delete-task" class="button danger" hidden>删除任务</button><button type="button" class="button" data-close>取消</button><button class="button primary" type="submit">保存任务</button></div>
+    </form>
+  </dialog>
+  <dialog id="backup" aria-labelledby="backup-title">
+    <div class="dialog-head"><h2 id="backup-title">备份与恢复</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+    <div class="dialog-body">
+      <section class="backup-section"><h3>导出备份</h3><p>下载包含任务、状态和前置关系的 JSON 文件。</p><button id="export" class="button primary">下载备份</button></section>
+      <section class="backup-section"><h3>恢复备份</h3><p>选取筹备台备份。核对任务数量后，再确认替换当前计划。</p><label class="file-label">选择备份文件<input id="backup-file" type="file" accept=".json,application/json"></label><p id="backup-message" role="status"></p><button id="restore" class="button danger" disabled>确认替换计划</button></section>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>筹备台 · 活动任务</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4.5 9h6v-5h9v15h-15zM8 13h8m-8 3h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 4h18v5H3zm6 9h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M6 5v13m0-8h8a4 4 0 0 0 4-4m-12 9h8a4 4 0 0 1 4 4"/><circle cx="6" cy="4" r="1"/><circle cx="6" cy="20" r="1"/><circle cx="18" cy="4" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m5 15-1 5 5-1L20 8l-4-4zM14 6l4 4"/></symbol>
+  </svg>
+  <aside class="rail">
+    <a class="brand" href="#overview"><span class="brand-icon"><svg aria-hidden="true"><use href="#i-logo"/></svg></span><span>筹备台</span></a>
+    <nav aria-label="工作区">
+      <a class="current" href="#overview"><svg aria-hidden="true"><use href="#i-grid"/></svg>筹备总览</a>
+      <a href="#task-list"><svg aria-hidden="true"><use href="#i-list"/></svg>任务清单</a>
+      <button type="button" data-backup><svg aria-hidden="true"><use href="#i-box"/></svg><span>备份</span></button>
+    </nav>
+    <p class="storage"><span class="storage-dot"></span><span id="storage-text">本机工作区</span></p>
+  </aside>
+  <main id="overview">
+    <header class="page-head">
+      <div><div class="context"><span id="current-date"></span><span id="demo-label" class="demo-label" hidden>演示数据</span></div>
+      <h1>活动筹备</h1><p>安排任务，理清前置，跟进每一步。</p></div>
+      <button type="button" class="primary" id="new-task"><svg aria-hidden="true"><use href="#i-plus"/></svg>新增任务</button>
+    </header>
+    <div class="summary" aria-label="任务概况">
+      <section class="progress-card" aria-labelledby="progress-title">
+        <svg class="progress-art" aria-hidden="true" viewBox="0 0 240 180"><path d="M16 160h54V101h56V44h103M73 159h52v-39h55V75h49M127 158h52v-20h50M1 117h33V59h53V0M70 101V78h56M180 75V44"/><circle cx="70" cy="101" r="4"/><circle cx="126" cy="44" r="4"/><circle cx="180" cy="75" r="4"/><circle cx="229" cy="138" r="4"/></svg>
+        <h2 id="progress-title">整体进度</h2><strong id="percentage">0%</strong>
+        <progress id="progress-bar" aria-label="整体进度" max="100" value="0"></progress>
+        <p id="progress-count"></p>
+      </section>
+      <button class="metric" type="button" data-status="ready"><span class="metric-icon ready"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="metric-label">可开工</span><strong id="ready-count">0</strong><small>前置已满足</small></button>
+      <button class="metric" type="button" data-status="blocked"><span class="metric-icon blocked"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="metric-label">受阻</span><strong id="blocked-count">0</strong><small>等待前置完成</small></button>
+      <button class="metric" type="button" data-status="late"><span class="metric-icon late"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="metric-label">已逾期</span><strong id="late-count">0</strong><small>超过到期日</small></button>
+    </div>
+    <div class="workspace">
+      <section class="task-panel" id="task-list" aria-labelledby="task-title">
+        <div class="list-head"><div class="list-heading"><h2 id="task-title">任务清单</h2><span id="result-count"></span></div>
+          <div class="filters">
+            <select id="owner-filter" aria-label="按负责人筛选"><option value="">全部负责人</option></select>
+            <select id="phase-filter" aria-label="按阶段筛选"><option value="">全部阶段</option></select>
+          </div>
+        </div>
+        <div class="status-filters" aria-label="按状态筛选">
+          <button type="button" data-status="all">全部</button><button type="button" data-status="ready">可开工</button><button type="button" data-status="blocked">受阻</button><button type="button" data-status="done">已完成</button><button type="button" data-status="late">已逾期</button>
+        </div>
+        <div class="table-head" aria-hidden="true"><span>任务</span><span>负责人</span><span>到期日</span><span>状态</span><span></span></div>
+        <ul id="tasks" class="task-rows"></ul>
+        <p id="empty-list" class="empty" hidden></p>
+      </section>
+      <aside id="side-detail" class="detail-panel" aria-label="任务详情"></aside>
+    </div>
+  </main>
+  <dialog id="mobile-dialog" aria-labelledby="detail-title"><div id="mobile-detail" class="detail-panel"></div></dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <header class="dialog-head"><h2 id="editor-title">新增任务</h2><button type="button" class="icon-btn" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <div class="dialog-body">
+        <label class="field">任务名称<input id="task-name" required maxlength="120" autofocus></label>
+        <div class="field-grid">
+          <label class="field">负责人<input id="task-owner" list="owners" required maxlength="48"><datalist id="owners"></datalist></label>
+          <label class="field">阶段<input id="task-phase" list="phases" required maxlength="48"><datalist id="phases"></datalist></label>
+        </div>
+        <label class="field date-field">到期日<input id="task-date" type="date" min="0001-01-01" max="9999-12-31" required></label>
+        <fieldset><legend>前置任务</legend><p class="muted">可多选。所有前置完成后，这项任务才可开工。</p><div id="dependency-options"></div></fieldset>
+        <p id="edit-error" class="error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot"><button type="button" class="secondary" data-close>取消</button><button type="submit" class="primary">保存任务</button></footer>
+    </form>
+  </dialog>
+  <dialog id="backup" aria-labelledby="backup-title">
+    <header class="dialog-head"><h2 id="backup-title">备份与恢复</h2><button type="button" class="icon-btn" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="dialog-body backup-body">
+      <section><h3>导出任务</h3><p class="muted">下载当前任务和前置关系，用于交接或留档。</p><button class="secondary" id="export" type="button">导出 JSON</button></section>
+      <section><h3>从备份恢复</h3><p class="muted">选择 JSON 文件，校验通过后可替换当前存档。</p><label class="field" for="import-file">备份文件</label><input id="import-file" type="file" accept=".json,application/json">
+        <p id="backup-message" role="status" hidden></p><button class="secondary" id="restore" type="button" hidden>恢复此备份</button>
+      </section>
+      <section id="demo-section" hidden><h3>演示任务</h3><p class="muted">清除虚构样例，开始维护自己的筹备清单。</p><button class="secondary" id="clear-demo" type="button">清除演示任务</button></section>
+    </div>
+  </dialog>
+  <p id="notice" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
